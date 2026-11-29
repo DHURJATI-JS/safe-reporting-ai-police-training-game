@@ -1,3 +1,13 @@
+> [!CAUTION]
+> **JUST A GAME · STRICT NO LIABILITY · NO RESPONSIBILITY**
+>
+> - **This is only a game** — a student-grade role-play to practise and assess yourself. It is **not** legal advice, **not** official police procedure or training, and **not** a certified assessment of anyone.
+> - **AI tools are used** to play the characters and to score you, and **AI can make mistakes**: its answers, feedback and scores can be wrong, incomplete, biased or out of date.
+> - **It may be inaccurate with the law.** Laws, legal terms, rights and procedures in the game are simplified examples and may be wrong, incomplete or outdated for India or any other country. Never rely on it for a real case: always check the current law and official guidance.
+> - **All people shown in this game are fictional.** Their names, race, colour, religion, gender, looks, roles and stories are made up for training only. Any resemblance to real people is purely coincidental, and nothing in this game is intended to hurt anyone's sentiments or to stereotype any person or community.
+> - **I, Dhurjati Sharma, the author, accept no liability and no responsibility of any kind** for any use or misuse of this game, by anyone, or for any loss, damage, decision or consequence that comes from it — including bugs, malfunctions, wrong AI output or wrong scores.
+> - Provided **"as is", without warranty of any kind**, under the [MIT Licence](LICENSE). You use it entirely at your own risk.
+
 # Safe Reporting — a PoliceAI Command training game
 
 A survivor finds the courage to report abuse. Women and men deserve the same respect.
