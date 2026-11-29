@@ -1,0 +1,45 @@
+<div class="page-head">
+  <div><div class="sub">{{created}}</div><h1>{{title}} — result</h1></div>
+  <div class="btn-row">
+    <a class="btn btn-pai btn-sm" href="/"><i class="las la-redo" aria-hidden="true"></i> Play again</a>
+    <a class="btn btn-ghost btn-sm" href="/history"><i class="las la-list" aria-hidden="true"></i> My results</a>
+  </div>
+</div>
+{{{critical}}}{{{degraded}}}
+<div class="stats">
+  <div class="stat {{passed_class}}"><div class="stat-value">{{total}}%</div><div class="stat-label">{{passed_label}}</div></div>
+  <div class="stat"><div class="stat-value">{{score}}</div><div class="stat-label">Rubric score</div></div>
+  <div class="stat"><div class="stat-value">{{bonus}}</div><div class="stat-label">Lie-detection bonus</div></div>
+  <div class="stat"><div class="stat-value">{{composure}}</div><div class="stat-label">Composure /10</div></div>
+  <div class="stat {{bias_class}}"><div class="stat-value">{{bias_value}}</div><div class="stat-label">{{bias_label}}</div></div>
+</div>
+{{{provisional}}}
+<div class="two-col">
+  <div class="panel">
+    <h2 class="panel-title"><i class="las la-balance-scale" aria-hidden="true"></i> How you were scored <span class="right">{{{judge_tag}}}</span></h2>
+    {{{rubric}}}
+    <p class="form-text mb-0">Composure is weighted lightly: anger alone does not fail anyone - how the case was handled
+      decides the score.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h2 class="panel-title"><i class="las la-comment-alt" aria-hidden="true"></i> Summary</h2>
+      <p>{{summary}}</p>
+      {{{bias}}}{{{tips}}}
+      <p class="form-text mb-0">{{emotion_note}}</p>
+    </div>
+    <div class="panel">
+      <h2 class="panel-title"><i class="las la-user-secret" aria-hidden="true"></i> Who was telling the truth</h2>
+      <ul class="engine-list">{{{truth}}}</ul>
+      {{{scaling}}}
+      <p class="form-text mt-2 mb-0"><strong>What really happened:</strong> {{hidden_truth}}</p>
+    </div>
+    <div class="panel"><h2 class="panel-title"><i class="las la-gavel" aria-hidden="true"></i> Your decision</h2>
+      <p class="pre-wrap mb-0">{{decision}}</p></div>
+  </div>
+</div>
+<div class="panel">
+  <h2 class="panel-title"><i class="las la-scroll" aria-hidden="true"></i> Transcript</h2>
+  <div class="sim-transcript static">{{{transcript}}}</div>
+</div>
+<p class="form-text">AI scores are training aids for a human decision-maker, never a final judgement about a person.</p>

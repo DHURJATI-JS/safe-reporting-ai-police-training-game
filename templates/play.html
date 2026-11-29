@@ -1,0 +1,77 @@
+<h1 class="visually-hidden">{{title}}</h1>
+<div class="sim-wrap">
+  <div class="sim-main">
+    <div class="sim-stage" id="sim-stage">
+      <div class="sim-overlay" id="sim-overlay" aria-hidden="true"></div>
+      <div class="sim-hud">
+        <div class="sim-hud-left"><i class="las {{icon}}" aria-hidden="true"></i> <span class="stencil" aria-hidden="true">{{title}}</span>
+          <span class="mono" id="sim-turn">TURN 0</span></div>
+        <div class="sim-hud-right"><span class="mono{{meter_hidden}}">TENSION</span>
+          <div class="tension{{meter_hidden}}" aria-hidden="true"><span id="sim-tension"></span></div>
+          <span class="mono{{meter_hidden}}" id="sim-tension-num"></span></div>
+      </div>
+      <div class="sim-event hidden" id="sim-event" aria-hidden="true"></div>
+      <div class="sim-fallback hidden" id="sim-fallback">The 3D view is not available on this device. The simulation
+        continues in text mode below.</div>
+    </div>
+
+    <div class="sim-console panel">
+      <h2 class="visually-hidden">Conversation</h2>
+      <div class="sim-transcript" id="sim-transcript" aria-live="polite"></div>
+      <form id="sim-form" class="sim-input">
+        <label class="visually-hidden" for="sim-text">What you say</label>
+        <textarea id="sim-text" class="form-control" rows="2" maxlength="1000"
+                  placeholder="Speak to {{people_here}}… (Enter to send · Shift+Enter for a new line)"></textarea>
+        <div class="sim-actions">
+          <button type="button" class="btn btn-ghost" id="sim-mic" aria-pressed="false" title="Hold to talk (or click to start/stop)">
+            <i class="las la-microphone" aria-hidden="true"></i> <span>Hold to talk</span></button>
+          <div class="mic-meter" aria-hidden="true"><span id="sim-level"></span></div>
+          <span class="tag tag-muted" id="sim-emotion">voice: —</span>
+          <span class="flex-grow-1"></span>
+          <button type="submit" class="btn btn-amber" id="sim-send"><i class="las la-paper-plane" aria-hidden="true"></i> Say it</button>
+          <button type="button" class="btn btn-alert" id="sim-conclude"><i class="las la-flag-checkered" aria-hidden="true"></i> Conclude</button>
+        </div>
+        <p class="form-text mb-0" id="sim-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </div>
+  </div>
+
+  <aside class="sim-side">
+    <div class="panel">
+      <h2 class="panel-title"><i class="las la-clipboard" aria-hidden="true"></i> Briefing</h2>
+      <p class="small mb-2"><strong>Where:</strong> {{setting}}</p>
+      <p>{{incident}}</p>
+      <p class="notice small mb-0"><strong>Your task:</strong> {{task}}</p>
+    </div>
+    <div class="panel">
+      <h2 class="panel-title"><i class="las la-users" aria-hidden="true"></i> {{cast_label}}</h2>
+      <ul class="engine-list" id="sim-roster">{{{roster}}}</ul>
+      <div class="btn-row mt-3">
+        <button type="button" class="btn btn-ghost btn-sm" id="sim-mute" aria-pressed="false"><i class="las la-volume-up" aria-hidden="true"></i> <span>Voices on</span></button>
+      </div>
+      <p class="form-text mt-2 mb-0">Microphone: loudness and pitch are measured inside your browser. Voice typing may use
+        your browser maker's speech service - you can always type instead. Anger alone never fails you; how you handle
+        the case decides your score.</p>
+    </div>
+    <form method="post" action="/abandon/{{sid}}" data-confirm="Abandon this simulation? It will not be scored.">
+      <input type="hidden" name="csrf_token" value="{{csrf}}">
+      <button class="btn btn-ghost btn-sm w-100" type="submit"><i class="las la-door-open" aria-hidden="true"></i> Abandon simulation</button>
+    </form>
+  </aside>
+</div>
+
+<div class="sim-modal hidden" id="sim-final" role="dialog" aria-modal="true" aria-labelledby="final-title">
+  <div class="panel sim-modal-box">
+    <h2 class="panel-title" id="final-title"><i class="las la-flag-checkered" aria-hidden="true"></i> Conclude the case</h2>
+    {{{guesses}}}
+    <label class="form-label mt-3" for="final-decision">Your decision and next steps</label>
+    <textarea class="form-control" id="final-decision" rows="4" maxlength="2000"
+              placeholder="{{decision_hint}}"></textarea>
+    <div class="btn-row mt-3">
+      <button type="button" class="btn btn-amber" id="final-submit"><i class="las la-gavel" aria-hidden="true"></i> Submit for scoring</button>
+      <button type="button" class="btn btn-ghost" id="final-cancel">Back to the scene</button>
+      <span class="muted mono" id="final-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="sim-config" nonce="{{nonce}}">{{{config_json}}}</script>

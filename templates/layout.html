@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-mdb-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{csrf}}">
+  <meta name="robots" content="noindex">
+  <title>{{title}} · PoliceAI Command</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="/static/vendor/line-awesome/css/line-awesome.min.css">
+  <link rel="stylesheet" href="/static/vendor/mdb/mdb.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/training.css">
+  <link rel="stylesheet" href="/static/css/standalone.css">
+  {{{head}}}
+</head>
+<body class="pai sim-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pai-topbar">
+    <a class="brand" href="/" aria-label="PoliceAI Command - start page"><img src="/static/img/crest.svg" alt=""><span>POLICEAI&nbsp;COMMAND</span></a>
+    <div class="ticker d-none d-md-block">STANDALONE TRAINING GAME · {{game_title}}</div>
+    <div class="topbar-right">
+      <a class="btn btn-ghost btn-sm" href="/history" aria-label="My results"><i class="las la-history" aria-hidden="true"></i><span class="lbl"> My results</span></a>
+      <a class="btn btn-amber btn-sm" href="/" aria-label="New game"><i class="las la-redo" aria-hidden="true"></i><span class="lbl"> New game</span></a>
+    </div>
+  </header>
+  <main id="main" class="pai-main standalone">
+    {{{body}}}
+  </main>
+  <footer class="pai-footer">
+    <div class="disclaimer">
+      <strong>No warranty, no liability.</strong> A student-grade training game from PoliceAI Command, provided "as is"
+      under the MIT licence. AI output can be wrong; nothing here is legal advice, and AI scores are training aids, not a
+      judgement of a person. The authors accept no responsibility or liability for any use.
+      <br>Copyright © {{year}} Dhurjati Sharma.
+    </div>
+  </footer>
+  <script src="/static/js/standalone.js" nonce="{{nonce}}"></script>
+  {{{scripts}}}
+</body>
+</html>

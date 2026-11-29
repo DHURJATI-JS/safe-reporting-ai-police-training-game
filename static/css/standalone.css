@@ -1,0 +1,28 @@
+/* Small layout additions for the standalone game pages (the look comes from app.css + training.css). */
+.pai-main.standalone { width: 100%; max-width: 1440px; margin: 0 auto; }
+.pai-main.standalone .hero { padding: 1.6rem 0 1.2rem; }
+.pai-main.standalone .hero h1 { font-size: 2.3rem; }
+/* Panel titles are h2 headings (for screen readers); they keep the look of the old <div class="panel-title">. */
+.pai-main.standalone h2.panel-title { line-height: inherit; }
+
+/* Result page: critical misconduct fails the scenario whatever the other scores - a red notice above the score. */
+.notice.notice-critical { border-left-color: var(--pai-red); background: rgba(229, 72, 77, 0.12); font-weight: 600; }
+.notice.notice-critical .la { color: var(--pai-red); }
+
+/* Reflow: with the browser's text at 200% on a phone, or on a 320 px screen, nothing pushes the page sideways
+   (WCAG 1.4.4 / 1.4.10). Long words in headings break instead, title rows and tags wrap. */
+.pai-topbar { height: auto; min-height: var(--pai-topbar-h); }
+.pai-main.standalone { overflow-wrap: break-word; }       /* a long link or number the officer typed wraps too */
+.pai-main.standalone .two-col > *, .pai-main.standalone .sim-side { min-width: 0; }
+.pai-main.standalone h1, .pai-main.standalone .page-head .sub, .pai-main.standalone .lead {
+  overflow-wrap: anywhere; hyphens: auto;
+}
+.pai-main.standalone .page-head > div { min-width: 0; }
+.pai-main.standalone .panel-title { flex-wrap: wrap; }
+.pai-main.standalone .panel-title .tag, .pai-main.standalone .stat .tag { white-space: normal; }
+.pai-main.standalone .stats { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
+.pai-main.standalone .stat-label, .pai-main.standalone .rubric-head, .pai-main.standalone .engine-list li,
+.pai-main.standalone .sim-transcript .line { overflow-wrap: anywhere; }
+.pai-main.standalone .engine-list li { flex-wrap: wrap; }
+/* The play screen's bar inside the 3D view (it wraps; no game title on a phone) is styled in training.css, shared
+   with the app's play page. */

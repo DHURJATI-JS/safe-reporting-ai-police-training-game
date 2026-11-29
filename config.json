@@ -1,0 +1,23 @@
+{
+  "game": "safe_reporting",
+  "host": "127.0.0.1",
+  "port": 8506,
+  "country": "IN",
+  "pass_mark": 60,
+  "open_browser": true,
+  "allowed_hosts": [
+    "127.0.0.1",
+    "localhost",
+    "::1"
+  ],
+  "ai_calls_per_minute": 30,
+  "ai": {
+    "gateway_url": "http://192.168.0.226:8000/v1",
+    "gateway_key": "change-me-gateway-key",
+    "gateway_model": "gemma",
+    "local_url": "",
+    "local_key": "",
+    "local_model": "local-gemma",
+    "timeout_seconds": 60
+  }
+}

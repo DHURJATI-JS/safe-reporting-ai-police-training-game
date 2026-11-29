@@ -1,0 +1,5 @@
+# Saved game results and Python caches stay on your computer
+results/
+__pycache__/
+*.pyc
+.DS_Store

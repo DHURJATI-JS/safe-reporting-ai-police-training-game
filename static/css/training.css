@@ -1,0 +1,146 @@
+/*
+  Styles for the simulation games (catalog, 3D play screen, results).
+  Loaded only on training pages via {% block head %}. Uses the colour tokens from app.css.
+  Character colours match the 3D clothing: A blue, B red, C green, D purple.
+*/
+:root {
+  --npc-a: #5b8fd0;
+  --npc-b: #d56565;
+  --npc-c: #82b55a;
+  --npc-d: #a985c8;
+}
+
+/* ------------------------------------------------------------- catalog */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.game-grid > .panel { margin-bottom: 0; display: flex; flex-direction: column; }
+.game-card form { margin-top: auto; }
+.chip-amber { color: var(--pai-amber); border-color: var(--pai-amber); }
+.weights { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-family: var(--pai-mono); font-size: 0.72rem; color: var(--pai-muted); }
+.weights b { color: var(--pai-khaki); font-weight: 400; }
+
+/* ---------------------------------------------------------- play screen */
+.sim-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; }
+.sim-main { min-width: 0; }
+.sim-stage {
+  position: relative;
+  height: 58vh;
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid var(--pai-line-bright);
+  border-radius: 3px;
+  background: radial-gradient(ellipse at center, #1c2618, #0b0f0b 70%);
+}
+/* Layers inside the stage, bottom to top: 3D canvas (0) < name tags and speech bubbles (1) < HUD (3) <
+   event banner (4). The banner sits in the HUD's top band, and sim3d.js keeps bubbles below the HUD, so
+   the banner never covers what a character says. */
+.sim-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+.sim-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+/* The bar (title, turn, tension) wraps instead of being cut off; on a phone the game's title gives its room to
+   the turn and tension (the 600 px rules). sim3d.js measures the bar and keeps the bubbles below it. */
+.sim-hud {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 3;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.15rem 1rem;
+  padding: 0.45rem 0.8rem;
+  background: linear-gradient(180deg, rgba(8, 11, 8, 0.88), rgba(8, 11, 8, 0));
+  font-size: 0.9rem;
+}
+.sim-hud-left { min-width: 0; }
+.sim-hud .stencil { font-size: 1rem; margin-right: 0.6rem; }
+.sim-hud-right { display: flex; align-items: center; gap: 0.5rem; }
+.tension { width: 140px; height: 10px; border: 1px solid var(--pai-line-bright); background: #0a0d0a; }
+.tension span { display: block; height: 100%; width: 2%; background: var(--pai-green); transition: width 0.6s ease, background 0.6s ease; }
+.tension span.warm { background: var(--pai-amber); }
+.tension span.hot { background: var(--pai-red); box-shadow: 0 0 10px var(--pai-red); }
+
+.npc-tag, .npc-bubble { position: absolute; left: 0; top: 0; will-change: transform; }
+.npc-tag {
+  margin-left: -60px; width: 120px; text-align: center;
+  font-family: var(--pai-mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  color: #0b0f0b; background: var(--pai-sand); border-radius: 2px; padding: 0 0.3rem;
+}
+.npc-tag.npc-a { background: var(--npc-a); color: #fff; }
+.npc-tag.npc-b { background: var(--npc-b); color: #fff; }
+.npc-tag.npc-c { background: var(--npc-c); color: #0b0f0b; }
+.npc-tag.npc-d { background: var(--npc-d); color: #fff; }
+.npc-bubble {
+  width: 250px; margin-left: -125px; transform-origin: bottom center;
+  translate: 0 -100%;
+  padding: 0.5rem 0.65rem; border-radius: 6px;
+  background: rgba(244, 241, 228, 0.96); color: #111; font-size: 0.95rem; line-height: 1.3;
+  overflow-wrap: anywhere;                       /* a very long word (an e-mail address) wraps inside */
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+.npc-bubble em { display: block; font-size: 0.78rem; color: #59634a; font-style: italic; }
+.npc-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px;
+  border-width: 8px 8px 0; border-style: solid; border-color: rgba(244, 241, 228, 0.96) transparent transparent;
+}
+
+.sim-event {                                   /* one line in the HUD's band, over the HUD (never over a bubble) */
+  position: absolute; left: 50%; top: 0.3rem; z-index: 4; transform: translateX(-50%);
+  max-width: calc(100% - 1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 0.1rem 1rem; font-family: var(--pai-stencil); font-size: 0.95rem; line-height: 1.5; letter-spacing: 0.12em;
+  background: rgba(242, 182, 50, 0.96); color: #19170f; border-radius: 2px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.sim-event.danger { background: rgba(229, 72, 77, 0.95); color: #fff; animation: flash 0.5s steps(2) 6; }
+@keyframes flash { 50% { opacity: 0.35; } }
+.sim-fallback { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 3; padding: 0.6rem 0.9rem; background: rgba(8, 11, 8, 0.9); border-left: 3px solid var(--pai-amber); }
+.sim-begin { position: absolute; left: 50%; top: 50%; z-index: 5; transform: translate(-50%, -50%); font-size: 1.15rem; padding: 0.8rem 1.6rem; box-shadow: 0 0 30px rgba(242, 182, 50, 0.45); }
+
+.sim-console { margin-top: 1rem; }
+.sim-transcript { max-height: 32vh; overflow-y: auto; padding-right: 0.4rem; margin-bottom: 0.75rem; }
+.sim-transcript.static { max-height: none; }
+.sim-transcript .line { margin: 0 0 0.45rem; padding: 0.3rem 0.6rem; border-left: 3px solid var(--pai-line-bright); background: rgba(12, 17, 11, 0.6); }
+.sim-transcript .who { font-family: var(--pai-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; }
+.sim-transcript .officer { border-left-color: var(--pai-amber); background: rgba(242, 182, 50, 0.07); }
+.sim-transcript .officer .who { color: var(--pai-amber); }
+.sim-transcript .npc-a { border-left-color: var(--npc-a); } .sim-transcript .npc-a .who { color: var(--npc-a); }
+.sim-transcript .npc-b { border-left-color: var(--npc-b); } .sim-transcript .npc-b .who { color: var(--npc-b); }
+.sim-transcript .npc-c { border-left-color: var(--npc-c); } .sim-transcript .npc-c .who { color: var(--npc-c); }
+.sim-transcript .npc-d { border-left-color: var(--npc-d); } .sim-transcript .npc-d .who { color: var(--npc-d); }
+.sim-transcript .event { border-left-color: var(--pai-red); color: var(--pai-red); font-family: var(--pai-mono); font-size: 0.85rem; }
+
+.sim-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+/* "Please wait N s" beside Say it (and the dialog's Submit) after a "too fast" refusal (training.js holdOff) */
+.sim-wait { font-family: var(--pai-mono); font-size: 0.85rem; color: var(--pai-amber); white-space: nowrap; }
+#sim-mic.recording { border-color: var(--pai-red); color: #fff; background: rgba(229, 72, 77, 0.35); box-shadow: 0 0 14px rgba(229, 72, 77, 0.6); }
+.mic-meter { width: 110px; height: 8px; border: 1px solid var(--pai-line-bright); background: #0a0d0a; }
+.mic-meter span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pai-green), var(--pai-amber), var(--pai-red)); }
+
+.npc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+/* A caller whose call has not come in yet: the roster's "Not on the line yet" (training.js removes it with their
+   first line) and a dimmed colour dot */
+.roster-wait { display: block; margin-top: 0.1rem; font-family: var(--pai-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--pai-amber); }
+#sim-roster li:has(.roster-wait) .npc-dot { opacity: 0.35; }
+.npc-dot.npc-a { background: var(--npc-a); }
+.npc-dot.npc-b { background: var(--npc-b); }
+.npc-dot.npc-c { background: var(--npc-c); }
+.npc-dot.npc-d { background: var(--npc-d); }
+
+.sim-modal { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0, 0, 0, 0.72); }
+.sim-modal-box { width: min(760px, 100%); max-height: 92vh; overflow-y: auto; margin: 0; }
+
+/* -------------------------------------------------------------- results */
+.rubric-row { margin-bottom: 0.7rem; }
+.rubric-head { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
+.warning-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px dashed var(--pai-line); }
+
+@media (max-width: 1100px) {
+  .sim-wrap { grid-template-columns: 1fr; }
+  .sim-stage { height: 48vh; }
+}
+@media (max-width: 600px) {
+  .sim-hud .stencil { display: none; }          /* the title is also the page's heading for screen readers */
+  .npc-bubble { width: 180px; margin-left: -90px; font-size: 0.85rem; }
+  .tension { width: 80px; }
+  .sim-event { font-size: 0.8rem; letter-spacing: 0.06em; padding: 0.1rem 0.6rem; }
+}
+
+/* People who ask their system for less motion: no flashing banner, no animated bars, no smooth page
+   scrolling (sim3d.js also drops the camera shake, the blinking alarm light and the lunges). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sim-event.danger { animation: none; }
+  .tension span { transition: none; }
+}
